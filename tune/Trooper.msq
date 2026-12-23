@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <msq xmlns="http://www.msefi.com/:msq">
-<bibliography author="TunerStudio MS Ultra 3.3.01 - EFI Analytics, Inc." tuneComment="Rev D 2026-12-17: VE rebuilt from Dec 17 log (fixes Rev C scramble), AE time 0.4 / taper 0.3" writeDate="Wed Dec 23 15:11:18 CST 2026"/>
+<bibliography author="TunerStudio MS Ultra 3.3.01 - EFI Analytics, Inc." tuneComment="Rev J 2026-12-23: more tip-in fuel, shorter tail; more low-rpm fuel for coast-down stalls; slower dashpot decay" writeDate="Wed Dec 23 15:11:18 CST 2026"/>
 <versionInfo fileFormat="5.0" firmwareInfo="MS2%2FExtra+3.4.4+release++20201006+18%3A17BST%28c%29KC%2FJSM%2FJB+++MS2" nPages="7" signature="MS2Extra comms342h2"/>
 <page>
 <pcVariable name="tsCanId">"CAN ID 0"</pcVariable>
@@ -145,15 +145,15 @@
       </constant>
 <constant cols="1" digits="1" name="taeBins" rows="4" units="ms">
          1.5 
-         3.7 
-         4.5 
-         6.0 
+         4.6 
+         6.2 
+         7.5 
       </constant>
 <constant cols="1" digits="1" name="maeBins" rows="4" units="ms">
-         3.0 
-         6.0 
-         9.0 
-         12.0 
+         3.5 
+         7.5 
+         10.5 
+         13.0 
       </constant>
 <constant cols="1" digits="0" name="iacstepTable" rows="10" units="steps">
          80.0 
@@ -295,7 +295,7 @@
 <constant digits="1" name="taeColdA" units="ms">1.0</constant>
 <constant digits="0" name="taeColdM" units="%">180.0</constant>
 <constant digits="1" name="mapsample_angle" units="deg">40.0</constant>
-<constant digits="1" name="taeTime" units="s">0.8</constant>
+<constant digits="1" name="taeTime" units="s">0.6</constant>
 <constant digits="0" name="tdePct">33.0</constant>
 <constant digits="1" name="floodClear" units="%">70.0</constant>
 <constant digits="1" name="TPSOXLimit" units="%">70.0</constant>
@@ -477,7 +477,7 @@
          0.0 0.0 0.0 50.0 0.0 0.0 0.0 
          0.0 0.0 0.0 0.0 0.0 0.0 0.0 
       </constant>
-<constant digits="1" name="aeTaperTime" units="s">1.2</constant>
+<constant digits="1" name="aeTaperTime" units="s">1.0</constant>
 <constant digits="1" name="primedelay" units="s">0.8</constant>
 <constant digits="1" name="aeEndPW" units="ms">0.0</constant>
 <constant name="egoAlgorithm">"No correction"</constant>
@@ -732,7 +732,7 @@
 <constant digits="0" name="pwmidle_rpmdot_disablepid">300.0</constant>
 <constant name="pwmidle_port">"Local"</constant>
 <constant name="pwmidle_port2">"FIDLE"</constant>
-<constant digits="0" name="pwmidle_dp_decay_factor">2.0</constant>
+<constant digits="0" name="pwmidle_dp_decay_factor">1.0</constant>
 <constant digits="1" name="boost_ctl_sensitivity">200.0</constant>
 <constant name="boost_ctl_settings_freq">"19.5Hz"</constant>
 <constant name="boost_ctl_settings_on">"Off"</constant>
@@ -1862,14 +1862,14 @@
 </page>
 <page number="4" size="1024">
 <constant cols="16" digits="0" name="veTable1" rows="16" units="%">
-         50.0 50.0 49.0 49.0 49.0 47.0 41.0 41.0 42.0 44.0 58.0 60.0 62.0 64.0 66.0 68.0 
+         50.0 50.0 46.0 46.0 46.0 47.0 41.0 41.0 42.0 44.0 58.0 60.0 62.0 64.0 66.0 68.0 
          50.0 50.0 49.0 49.0 45.0 45.0 47.0 50.0 50.0 53.0 61.0 62.0 64.0 67.0 69.0 72.0 
-         54.0 55.0 55.0 56.0 54.0 53.0 52.0 53.0 54.0 53.0 62.0 66.0 68.0 70.0 72.0 74.0 
-         58.0 59.0 59.0 59.0 57.0 56.0 56.0 58.0 60.0 58.0 62.0 67.0 70.0 72.0 74.0 76.0 
-         58.0 59.0 59.0 60.0 59.0 59.0 59.0 60.0 62.0 61.0 62.0 69.0 71.0 73.0 76.0 78.0 
-         58.0 59.0 59.0 60.0 60.0 61.0 61.0 63.0 64.0 64.0 64.0 71.0 73.0 75.0 77.0 80.0 
-         60.0 60.0 60.0 61.0 62.0 64.0 64.0 64.0 67.0 66.0 66.0 72.0 75.0 77.0 79.0 81.0 
-         63.0 64.0 64.0 66.0 67.0 67.0 65.0 67.0 67.0 67.0 68.0 74.0 76.0 79.0 81.0 83.0 
+         59.0 61.0 61.0 60.0 54.0 53.0 52.0 53.0 54.0 53.0 62.0 66.0 68.0 70.0 72.0 74.0 
+         64.0 65.0 65.0 63.0 57.0 56.0 56.0 58.0 60.0 58.0 62.0 67.0 70.0 72.0 74.0 76.0 
+         64.0 65.0 65.0 64.0 59.0 59.0 59.0 60.0 62.0 61.0 62.0 69.0 71.0 73.0 76.0 78.0 
+         64.0 65.0 65.0 64.0 60.0 61.0 61.0 63.0 64.0 64.0 64.0 71.0 73.0 75.0 77.0 80.0 
+         65.0 65.0 65.0 65.0 62.0 64.0 64.0 64.0 67.0 66.0 66.0 72.0 75.0 77.0 79.0 81.0 
+         66.0 67.0 67.0 68.0 67.0 67.0 65.0 67.0 67.0 67.0 68.0 74.0 76.0 79.0 81.0 83.0 
          68.0 69.0 69.0 70.0 70.0 70.0 68.0 68.0 68.0 69.0 69.0 76.0 79.0 81.0 83.0 85.0 
          73.0 73.0 74.0 74.0 75.0 76.0 70.0 68.0 68.0 70.0 70.0 78.0 80.0 83.0 85.0 87.0 
          74.0 75.0 75.0 76.0 76.0 78.0 71.0 68.0 68.0 70.0 75.0 80.0 82.0 84.0 87.0 89.0 
@@ -2024,16 +2024,16 @@
          100.0 
       </constant>
 <constant cols="12" digits="0" name="veTable1dozen" rows="12" units="%">
-         50.0 50.0 49.0 49.0 49.0 47.0 41.0 41.0 42.0 44.0 58.0 60.0 
+         50.0 50.0 46.0 46.0 46.0 47.0 41.0 41.0 42.0 44.0 58.0 60.0 
          62.0 64.0 66.0 68.0 50.0 50.0 49.0 49.0 45.0 45.0 47.0 50.0 
-         50.0 53.0 61.0 62.0 64.0 67.0 69.0 72.0 54.0 55.0 55.0 56.0 
+         50.0 53.0 61.0 62.0 64.0 67.0 69.0 72.0 59.0 61.0 61.0 60.0 
          54.0 53.0 52.0 53.0 54.0 53.0 62.0 66.0 68.0 70.0 72.0 74.0 
-         58.0 59.0 59.0 59.0 57.0 56.0 56.0 58.0 60.0 58.0 62.0 67.0 
-         70.0 72.0 74.0 76.0 58.0 59.0 59.0 60.0 59.0 59.0 59.0 60.0 
-         62.0 61.0 62.0 69.0 71.0 73.0 76.0 78.0 58.0 59.0 59.0 60.0 
+         64.0 65.0 65.0 63.0 57.0 56.0 56.0 58.0 60.0 58.0 62.0 67.0 
+         70.0 72.0 74.0 76.0 64.0 65.0 65.0 64.0 59.0 59.0 59.0 60.0 
+         62.0 61.0 62.0 69.0 71.0 73.0 76.0 78.0 64.0 65.0 65.0 64.0 
          60.0 61.0 61.0 63.0 64.0 64.0 64.0 71.0 73.0 75.0 77.0 80.0 
-         60.0 60.0 60.0 61.0 62.0 64.0 64.0 64.0 67.0 66.0 66.0 72.0 
-         75.0 77.0 79.0 81.0 63.0 64.0 64.0 66.0 67.0 67.0 65.0 67.0 
+         65.0 65.0 65.0 65.0 62.0 64.0 64.0 64.0 67.0 66.0 66.0 72.0 
+         75.0 77.0 79.0 81.0 66.0 67.0 67.0 68.0 67.0 67.0 65.0 67.0 
          67.0 67.0 68.0 74.0 76.0 79.0 81.0 83.0 68.0 69.0 69.0 70.0 
          70.0 70.0 68.0 68.0 68.0 69.0 69.0 76.0 79.0 81.0 83.0 85.0 
       </constant>
